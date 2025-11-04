@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Research Paper Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📚 Research Paper Management</h1>
+</header>
+
+<main>
+  <div class="card form-card">
+    <h2 id="formTitle">Add New Paper</h2>
+    <form id="paperForm" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="authors">Authors</label>
+        <input type="text" id="authors" name="authors" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="topic">Description</label>
+        <input type="text" id="top" name="topic" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="file">Upload Paper (PDF/DOC)</label>
+        <input type="file" id="file" name="file" accept=".pdf,.doc,.docx" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit">Save</button>
+        <button type="button" id="cancelEdit" style="display:none;">Cancel Edit</button>
+      </div>
+
+      <p id="formMessage"></p>
+    </form>
+  </div>
+<div class="card table-card">
+  <div class="table-header">
+    <input type="text" id="searchInput" placeholder="🔍 Search by title/topic...">
+    <select id="sortSelect" class="form-control">
+  <option value="">Sort By</option>
+  <option value="year">Year (Newest)</option>
+  <option value="downloads">Most Downloaded</option>
+  <option value="titleAsc">Title (A–Z)</option>
+  <option value="titleDesc">Title (Z–A)</option>
+  <option value="authorAsc">Author (A–Z)</option>
+  <option value="authorDesc">Author (Z–A)</option>
+  <option value="topicAsc">Topic (A–Z)</option>
+  <option value="topicDesc">Topic (Z–A)</option>
+</select>
+
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Authors</th>
+        <th>Year</th>
+        <th>Description</th>
+        <th>Downloads</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="papersList"></tbody>
+  </table>
+
+  <!-- Download button placed under Actions column -->
+  <div class="table-footer">
+    <button id="downloadCsvBtn" class="btn btn-primary">⬇️ Download CSV</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

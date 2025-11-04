@@ -1,0 +1,294 @@
+/* ---------- Global ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #eef1f4;
+  color: #1f1f1f;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: #003c71;
+  color: #fff;
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Main Container ---------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem;
+  gap: 2.5rem;
+}
+
+/* ---------- Card Layout ---------- */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 750px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Form Card ---------- */
+.form-card h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  color: #003c71;
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-bottom: 2px solid #003c71;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #333;
+}
+
+.form-group input {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #003c71;
+  box-shadow: 0 0 5px rgba(0, 60, 113, 0.3);
+}
+
+button {
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background: #003c71;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #005a9e;
+  transform: translateY(-2px);
+}
+
+#cancelEdit {
+  background: #888;
+}
+
+#cancelEdit:hover {
+  background: #666;
+}
+
+#formMessage {
+  text-align: center;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- Toolbar (Search + Sort + CSV) ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.table-header {
+  display: flex;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.table-header input,
+.table-header select {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+#downloadCsvBtn {
+  background-color: #005a9e;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#downloadCsvBtn:hover {
+  background-color: #003c71;
+  transform: translateY(-2px);
+}
+
+#downloadCsvBtn:active {
+  transform: translateY(0);
+  background-color: #004b8d;
+}
+
+/* ---------- Table Styling ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background: #003c71;
+  color: white;
+  padding: 0.9rem;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+td {
+  padding: 0.9rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+tr:hover {
+  background: #f3f8ff;
+}
+
+/* ---------- Actions Column ---------- */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions button {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+/* Color-coded buttons */
+.edit-btn {
+  background: #007bff;
+  color: #fff;
+}
+.edit-btn:hover {
+  background: #005ec2;
+  transform: translateY(-2px);
+}
+
+.view-btn {
+  background: #17a2b8;
+  color: #fff;
+}
+.view-btn:hover {
+  background: #138496;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+.delete-btn:hover {
+  background: #b52a35;
+  transform: translateY(-2px);
+}
+
+.download-btn {
+  background: #ffc107;
+  color: #222;
+  font-weight: bold;
+}
+.download-btn:hover {
+  background: #e0a800;
+  transform: translateY(-2px);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: #003c71;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  main {
+    padding: 1.5rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-header {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .form-card h2 {
+    font-size: 1.4rem;
+  }
+
+  th, td {
+    font-size: 0.9rem;
+  }
+}
